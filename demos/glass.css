@@ -1,0 +1,29 @@
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden; }
+a { color: inherit; }
+button { font: inherit; }
+
+/* Tier badge (demo-only control) */
+.tier-badge {
+  position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 100;
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center;
+  padding: 8px 10px 8px 16px; border-radius: 999px;
+  font: 500 13px/1.2 "Inter Tight", system-ui, sans-serif; color: #f2f1ec;
+  background: rgba(14, 15, 18, 0.88); border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  max-width: calc(100vw - 24px);
+}
+.tier-badge b { font-weight: 700; }
+.tb-btns { display: inline-flex; gap: 4px; }
+.tier-badge button {
+  border: 0; cursor: pointer; padding: 6px 10px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08); color: inherit; font-size: 12px;
+}
+.tier-badge button[aria-pressed="true"] { background: #f2f1ec; color: #0e0f12; }
+.tb-back { font-size: 12px; opacity: 0.7; text-decoration: none; padding: 6px 4px; }
+.tb-back:hover { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

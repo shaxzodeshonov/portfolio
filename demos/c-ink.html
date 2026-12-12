@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Demo C · Glass bar over ink</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="glass.css" />
+<style>
+  :root {
+    --paper: #ede9e1; --ink: #111111; --accent: #ff5a1f; --muted: rgba(17, 17, 17, 0.62);
+    --display: "Anton", Impact, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+    --text: "IBM Plex Sans", system-ui, sans-serif;
+  }
+  body { background: var(--paper); color: var(--ink); font-family: var(--text); }
+  body::before { /* paper grain */
+    content: ""; position: fixed; inset: 0; pointer-events: none; opacity: 0.06; z-index: 50;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .page { min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto; padding: 28px clamp(20px, 3.5vw, 56px) 84px; gap: 24px; }
+  .top { display: flex; justify-content: space-between; align-items: center; font: 500 14px var(--mono); }
+  .top nav { display: flex; gap: 4px; }
+  .top nav a { text-decoration: none; padding: 6px 8px; }
+  .top nav a:hover { background: var(--ink); color: var(--paper); }
+  .status { background: var(--accent); padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: 13px; }
+
+  .stage { position: relative; display: flex; align-items: center; touch-action: pan-y; }
+  .name { margin: 0; font: 400 var(--fs, 20vw)/0.84 var(--display); letter-spacing: -0.01em; text-transform: uppercase; white-space: nowrap; user-select: none; }
+  .name span { display: block; width: max-content; }
+
+  .bar { position: absolute; top: 0; left: 0; width: var(--bw, 220px); height: var(--bh, 100%); border-radius: 999px; pointer-events: none; will-change: transform; }
+  .bar-inner { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; background: linear-gradient(rgba(255,255,255,.28), rgba(255,255,255,.28)), var(--paper); }
+  .bar-inner .name { position: absolute; left: 0; top: 0; color: var(--accent); }
+  .bar-rim { position: absolute; inset: 0; border-radius: inherit;
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.18), inset 0 0 0 1.5px rgba(255, 255, 255, 0.85),
+      inset 12px 0 24px rgba(255, 90, 31, 0.18), inset -12px 0 24px rgba(47, 107, 255, 0.18);
+    background: linear-gradient(90deg, rgba(255,255,255,.35), rgba(255,255,255,0) 30% 70%, rgba(255,255,255,.3)); }
+
+  .foot { display: flex; justify-content: space-between; align-items: end; gap: 32px; flex-wrap: wrap; }
+  .lead { max-width: 36rem; font-size: clamp(1.05rem, 1.4vw, 1.3rem); line-height: 1.45; margin: 0; }
+  .index { display: flex; gap: 6px 22px; flex-wrap: wrap; font: 400 14px var(--mono); }
+  .index a { text-decoration: none; }
+  .index a i { font-style: normal; color: var(--muted); margin-right: 6px; }
+  .index a:hover { color: var(--accent); }
+
+  [data-tier="static"] .bar { display: none; }
+
+  @media (max-width: 700px) { .top nav { display: none; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <span>shxzd.dev</span>
+    <nav aria-label="Primary"><a href="#">Work</a>/<a href="#">About</a>/<a href="#">Chess</a>/<a href="#">Contact</a></nav>
+    <span class="status">Open to work</span>
+  </header>
+
+  <main class="stage" id="stage">
+    <h1 class="name" id="name"><span>Shaxzod</span><span>Eshonov</span></h1>
+    <div class="bar" id="bar" aria-hidden="true">
+      <div class="bar-inner" id="barInner"></div>
+      <div class="bar-rim"></div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <p class="lead">Full-stack engineer in Tashkent. I build the whole thing and keep it running — React and TypeScript on the surface, Node and Postgres underneath.</p>
+    <nav class="index" aria-label="Projects">
+      <a href="https://thngstbuy.vercel.app"><i>01</i>thngstbuy</a>
+      <a href="https://github.com/shaxzodeshonov/removebg"><i>02</i>removebg</a>
+      <a href="https://github.com/shaxzodeshonov/marketnexus"><i>03</i>MarketNexus</a>
+      <a href="https://collegeoop.vercel.app"><i>04</i>OOP Mastery</a>
+    </nav>
+  </footer>
+</div>
+
+<script src="glass.js"></script>
+<script>
+(() => {
+  const stage = document.getElementById("stage");
+  const name = document.getElementById("name");
+  const bar = document.getElementById("bar");
+  const inner = document.getElementById("barInner");
+  const MAG = 1.04;
+
+  const copy = name.cloneNode(true);
+  copy.removeAttribute("id");
+  copy.setAttribute("aria-hidden", "true");
+  inner.appendChild(copy);
+
+  let W = 0, nameTop = 0, nameH = 0, bw = 0, bh = 0;
+  const s = Glass.spring(0.07, 0.82);
+
+  // Fit the name to the width of the stage.
+  function fit() {
+    name.style.setProperty("--fs", "100px");
+    const widest = Math.max(...[...name.children].map((c) => c.getBoundingClientRect().width));
+    const avail = stage.clientWidth;
+    const byH = (window.innerHeight - 260) / (2 * 0.84);
+    const fs = Math.min((100 * avail) / widest, byH);
+    name.style.setProperty("--fs", fs + "px");
+    copy.style.setProperty("--fs", fs + "px");
+    W = stage.clientWidth;
+    nameTop = name.offsetTop; nameH = name.offsetHeight;
+    bw = Math.max(120, Math.min(W * 0.17, 280));
+    bh = nameH + 60;
+    bar.style.setProperty("--bw", bw + "px");
+    bar.style.setProperty("--bh", bh + "px");
+    applyTier();
+  }
+
+  function applyTier() {
+    if (Glass.tier === "full") {
+      const id = Glass.makeFilter(Math.round(bw), Math.round(bh), bw / 2, { strength: 46, fringe: 5, bezel: 0.34, bulge: 0.1 });
+      inner.style.filter = `url(#${id})`;
+    } else inner.style.filter = "";
+  }
+  Glass.onTier(() => { applyTier(); kick(); });
+
+  let pointerActive = false, lastMove = 0;
+  stage.addEventListener("pointermove", (e) => {
+    const r = stage.getBoundingClientRect();
+    s.tx = e.clientX - r.left; pointerActive = true; lastMove = performance.now(); kick();
+  });
+  stage.addEventListener("pointerleave", () => { pointerActive = false; kick(); });
+
+  function render() {
+    const x = Math.max(bw / 2, Math.min(W - bw / 2, s.x));
+    const left = x - bw / 2, top = nameTop - 30;
+    bar.style.transform = `translate3d(${left}px, ${top}px, 0)`;
+    // the copy sits where the real name is, relative to the bar, then magnifies around the bar's centre
+    const cx = bw / 2, cy = bh / 2;
+    copy.style.transformOrigin = `${cx + left}px ${cy + top - nameTop}px`;
+    copy.style.transform = `translate3d(${-left}px, ${nameTop - top}px, 0) scale(${MAG})`;
+  }
+
+  let running = false, visible = true, t0 = performance.now();
+  function frame(now) {
+    if (!visible || Glass.tier === "static") { running = false; return; }
+    const idle = !pointerActive || now - lastMove > 2500;
+    if (idle) s.tx = W * (0.5 + 0.38 * Math.sin((now - t0) / 1000 * 0.35));
+    const moving = s.step();
+    render();
+    if (moving || idle) requestAnimationFrame(frame); else running = false;
+  }
+  function kick() { if (!running && visible && Glass.tier !== "static") { running = true; requestAnimationFrame(frame); } }
+
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; kick(); }).observe(stage);
+  document.addEventListener("visibilitychange", () => { visible = !document.hidden; kick(); });
+  window.addEventListener("resize", () => { fit(); render(); });
+
+  document.fonts.ready.then(() => { fit(); s.jump(W * 0.55, 0); render(); kick(); });
+})();
+</script>
+</body>
+</html>

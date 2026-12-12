@@ -26,7 +26,7 @@ export default function Manifesto() {
                 key={i}
                 className={
                   i === 0
-                    ? "text-[length:var(--text-lede)] leading-[1.5] text-bone"
+                    ? "text-[length:var(--text-lede)] leading-[1.5] text-ink"
                     : "max-w-prose leading-[1.7] text-muted"
                 }
               >
@@ -45,11 +45,11 @@ export default function Manifesto() {
                   key={annotation.at}
                   className="group relative grid grid-cols-[3.5rem_1fr] gap-4 border-t border-line py-5 last:border-b"
                 >
-                  <span className="numeric text-[0.8rem] text-signal">
+                  <span className="numeric text-[0.8rem] text-accent-ink">
                     {i + 1}
                   </span>
                   <div>
-                    <p className="text-[0.95rem] font-medium text-bone">
+                    <p className="text-[0.95rem] font-medium text-ink">
                       {annotation.at}
                     </p>
                     <p className="mt-1.5 text-sm leading-relaxed text-muted">

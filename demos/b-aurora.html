@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Demo B · Aurora glass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="glass.css" />
+<style>
+  :root {
+    --paper: #f6f1e8; --ink: #1a1626; --muted: rgba(26, 22, 38, 0.66);
+    --serif: "Instrument Serif", Georgia, serif;
+    --text: "Inter Tight", system-ui, sans-serif;
+  }
+  body { background: var(--paper); color: var(--ink); font-family: var(--text); }
+
+  /* Aurora: three big soft blobs, transform-only animation (GPU cheap). */
+  .aurora { position: fixed; inset: 0; overflow: hidden; z-index: 0; pointer-events: none; }
+  .aurora i { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.85; will-change: transform; }
+  .aurora i:nth-child(1) { width: 52vw; height: 52vw; right: -8vw; top: -18vw; background: #9be7c4; animation: drift1 22s ease-in-out infinite alternate; }
+  .aurora i:nth-child(2) { width: 42vw; height: 42vw; right: -6vw; bottom: -14vw; background: #b9a4ff; animation: drift2 26s ease-in-out infinite alternate; }
+  .aurora i:nth-child(3) { width: 34vw; height: 34vw; left: 38vw; bottom: -12vw; background: #ffc49b; animation: drift3 30s ease-in-out infinite alternate; }
+  @keyframes drift1 { to { transform: translate(-14vw, 10vw) scale(1.1); } }
+  @keyframes drift2 { to { transform: translate(-18vw, -12vw) scale(0.9); } }
+  @keyframes drift3 { to { transform: translate(16vw, -16vw) scale(1.15); } }
+
+  .glass {
+    background: rgba(255, 255, 255, 0.34);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(22px) saturate(1.7); -webkit-backdrop-filter: blur(22px) saturate(1.7);
+    box-shadow: 0 24px 60px rgba(59, 42, 107, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+
+  .nav {
+    position: fixed; z-index: 20; top: 24px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 4px; padding: 6px; border-radius: 999px;
+  }
+  .nav a { padding: 10px 18px; border-radius: 999px; text-decoration: none; font-weight: 500; font-size: 15px; }
+  .nav a:hover, .nav a[aria-current] { background: rgba(255, 255, 255, 0.7); }
+
+  .hero {
+    position: relative; z-index: 1; min-height: 100svh;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 40px;
+    padding: 120px max(24px, calc((100vw - 1280px) / 2)) 90px;
+  }
+  .name { font-weight: 600; font-size: 16px; display: flex; gap: 10px; align-items: center; }
+  .name .dot { width: 8px; height: 8px; border-radius: 50%; background: #2e9e66; box-shadow: 0 0 0 4px rgba(46, 158, 102, 0.18); }
+  h1 { font: 400 clamp(3.2rem, min(7.6vw, 12.5vh), 7rem)/0.95 var(--serif); letter-spacing: -0.02em; margin: 18px 0 26px; }
+  h1 em { font-style: italic; }
+  .lead { font-size: clamp(1.05rem, 1.3vw, 1.2rem); line-height: 1.55; color: var(--muted); max-width: 30rem; margin: 0 0 32px; }
+  .btn { display: inline-flex; padding: 16px 26px; border-radius: 999px; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 600; }
+
+  /* Floating glass cards */
+  .cards { position: relative; height: min(70vh, 640px); perspective: 1000px; }
+  .card {
+    position: absolute; width: var(--w); height: var(--h); left: var(--x); top: var(--y);
+    border-radius: 28px; padding: 18px; display: flex; flex-direction: column; gap: 6px; text-decoration: none;
+    transform-style: preserve-3d; transition: transform 0.5s cubic-bezier(.16,1,.3,1);
+    animation: bob 7s ease-in-out infinite alternate; animation-delay: var(--d);
+  }
+  @keyframes bob { to { translate: 0 -14px; } }
+  .card .shine { position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: radial-gradient(300px circle at var(--mx, 30%) var(--my, 0%), rgba(255, 255, 255, 0.55), transparent 45%); mix-blend-mode: soft-light; }
+  .preview { flex: 1; border-radius: 16px; position: relative; overflow: hidden; margin-bottom: 8px;
+    filter: blur(5px) saturate(0.8); transition: filter 0.5s cubic-bezier(.16,1,.3,1); }
+  .card:hover .preview, .card:focus-visible .preview { filter: none; }
+  .card b { font-size: 20px; font-weight: 600; }
+  .card span { font-size: 14px; color: var(--muted); }
+
+  .p-buy { background: linear-gradient(160deg, #2e8b57, #a8e6c3); }
+  .p-buy::after { content: ""; position: absolute; inset: 16px; background:
+    linear-gradient(rgba(255,255,255,.75) 0 0) 0 0 / 100% 30px no-repeat,
+    linear-gradient(rgba(255,255,255,.55) 0 0) 0 42px / 100% 30px no-repeat,
+    linear-gradient(rgba(255,255,255,.4) 0 0) 0 84px / 100% 30px no-repeat; border-radius: 8px; }
+  .p-bg { background: repeating-conic-gradient(#dcdcf7 0 25%, #fff 0 50%) 0 0 / 20px 20px; }
+  .p-bg::after { content: ""; position: absolute; left: 50%; top: 56%; width: 46%; aspect-ratio: .8; transform: translate(-50%, -50%);
+    border-radius: 48% 48% 40% 40%; background: radial-gradient(circle at 50% 30%, #ffd2b0 0 22%, #6d70f5 23% 60%, #3d3fbf 61%); }
+  .p-mn { background: linear-gradient(160deg, #d2693a, #ffd9c2); }
+  .p-mn::after { content: ""; position: absolute; inset: 16px; border-radius: 8px; background:
+    linear-gradient(rgba(255,255,255,.45) 0 0) 0 0 / 28% 100% no-repeat,
+    linear-gradient(rgba(255,255,255,.7) 0 0) 34% 0 / 60% 22px no-repeat,
+    linear-gradient(rgba(255,255,255,.5) 0 0) 34% 34px / 66% 50px no-repeat; }
+
+  /* ---------- tiers ---------- */
+  [data-tier="lite"] .glass { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  [data-tier="lite"] .card { animation: none; }
+  [data-tier="static"] .aurora i { animation: none; filter: blur(60px); }
+  [data-tier="static"] .glass { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(255, 255, 255, 0.82); }
+  [data-tier="static"] .card { animation: none; transform: none !important; }
+  [data-tier="static"] .preview { filter: none; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding-top: 110px; }
+    .cards { height: 520px; }
+    .card { --w: 56% !important; }
+    .nav a { padding: 9px 12px; font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<nav class="nav glass" aria-label="Primary">
+  <a href="#" aria-current="page">Work</a><a href="#">About</a><a href="#">Chess</a><a href="#">Contact</a>
+</nav>
+
+<main class="hero">
+  <div>
+    <div class="name"><span class="dot"></span>Shaxzod Eshonov · open to work</div>
+    <h1>I build things that <em>ship</em> — and stay up.</h1>
+    <p class="lead">Full-stack engineer in Tashkent. React and TypeScript on the surface, Node and Postgres underneath.</p>
+    <a class="btn" href="#">Selected work</a>
+  </div>
+
+  <div class="cards" id="cards">
+    <a class="card glass" href="https://thngstbuy.vercel.app" style="--x:0%;--y:0%;--w:46%;--h:56%;--d:0s">
+      <div class="preview p-buy"></div><b>thngstbuy</b><span>Shared wish-list · React, Express</span><i class="shine"></i>
+    </a>
+    <a class="card glass" href="https://github.com/shaxzodeshonov/removebg" style="--x:52%;--y:14%;--w:44%;--h:50%;--d:-2s">
+      <div class="preview p-bg"></div><b>removebg</b><span>Background removal, fully local</span><i class="shine"></i>
+    </a>
+    <a class="card glass" href="https://github.com/shaxzodeshonov/marketnexus" style="--x:22%;--y:62%;--w:48%;--h:38%;--d:-4s">
+      <div class="preview p-mn"></div><b>MarketNexus</b><span>C++ / Qt desktop marketplace</span><i class="shine"></i>
+    </a>
+  </div>
+</main>
+
+<script src="glass.js"></script>
+<script>
+(() => {
+  const cards = [...document.querySelectorAll(".card")];
+
+  /*
+   * Liquid refraction on the cards bends the aurora behind them. It needs
+   * backdrop-filter: url(), which only Chromium renders, so other browsers
+   * (and the lite/static tiers) keep the plain frosted blur.
+   */
+  const chromium = !!(navigator.userAgentData && navigator.userAgentData.brands.some((b) => /Chromium/.test(b.brand)));
+  function applyTier() {
+    cards.forEach((c) => {
+      if (Glass.tier === "full" && chromium) {
+        const w = c.offsetWidth, h = c.offsetHeight;
+        const id = Glass.makeFilter(w, h, 28, { strength: 90, fringe: 10, bezel: 0.12, bulge: 0.1 });
+        c.style.backdropFilter = `url(#${id}) blur(6px) saturate(1.8)`;
+      } else {
+        c.style.backdropFilter = "";
+      }
+    });
+  }
+  Glass.onTier(applyTier);
+  window.addEventListener("load", applyTier);
+  window.addEventListener("resize", () => { clearTimeout(applyTier.t); applyTier.t = setTimeout(applyTier, 200); });
+
+  // Tilt + moving highlight, full tier and fine pointers only.
+  cards.forEach((c) => {
+    c.addEventListener("pointermove", (e) => {
+      if (Glass.tier !== "full" || e.pointerType !== "mouse") return;
+      const r = c.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      c.style.transform = `rotateY(${(px - 0.5) * 12}deg) rotateX(${(0.5 - py) * 10}deg) translateZ(10px)`;
+      c.style.setProperty("--mx", px * 100 + "%");
+      c.style.setProperty("--my", py * 100 + "%");
+    });
+    c.addEventListener("pointerleave", () => { c.style.transform = ""; });
+  });
+})();
+</script>
+</body>
+</html>

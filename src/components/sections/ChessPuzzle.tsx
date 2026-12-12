@@ -231,7 +231,7 @@ export default function ChessPuzzle() {
             <div className="relative">
               <div
                 className={`flex aspect-square w-full flex-col overflow-hidden rounded-sm border transition-colors duration-500 ${
-                  solved ? "border-signal/60" : "border-line"
+                  solved ? "border-accent" : "border-ink"
                 }`}
                 role="grid"
                 aria-label={`Chess puzzle: ${puzzle.pattern}. ${
@@ -277,10 +277,10 @@ export default function ChessPuzzle() {
                       disabled={frozen && !piece}
                       className={[
                         "group relative flex items-center justify-center transition-colors duration-200",
-                        light ? "bg-[#1d232c]" : "bg-[#11151b]",
-                        isLastFrom || isLastTo ? "!bg-[#1d2a26]" : "",
-                        isSelected ? "!bg-signal/20" : "",
-                        isChecked ? "!bg-[#3a1d1d]" : "",
+                        light ? "bg-[#2e2a24]" : "bg-[#1b1916]",
+                        isLastFrom || isLastTo ? "!bg-[#4a2c1c]" : "",
+                        isSelected ? "!bg-accent/35" : "",
+                        isChecked ? "!bg-[#5a1f1f]" : "",
                         selectable ? "cursor-pointer" : "",
                         frozen ? "" : "hover:brightness-125",
                       ].join(" ")}
@@ -289,7 +289,7 @@ export default function ChessPuzzle() {
                       {fileOf(index) === 0 ? (
                         <span
                           aria-hidden="true"
-                          className="absolute left-[3px] top-[2px] numeric text-[8px] text-dim sm:text-[9px]"
+                          className="absolute left-[3px] top-[2px] numeric text-[8px] text-ink/60 sm:text-[9px]"
                         >
                           {8 - rankIndexOf(index)}
                         </span>
@@ -297,7 +297,7 @@ export default function ChessPuzzle() {
                       {rankIndexOf(index) === 7 ? (
                         <span
                           aria-hidden="true"
-                          className="absolute bottom-[1px] right-[3px] numeric text-[8px] text-dim sm:text-[9px]"
+                          className="absolute bottom-[1px] right-[3px] numeric text-[8px] text-ink/60 sm:text-[9px]"
                         >
                           {FILE_LABELS[fileOf(index)]}
                         </span>
@@ -310,13 +310,12 @@ export default function ChessPuzzle() {
                              near-black piece on a near-black board has to be
                              outlined to be seen at all, and an outlined dark
                              piece reads lighter than the solid white one —
-                             exactly backwards. Mid-slate sits clearly below
-                             the bone white and clearly above the squares, and
-                             both sides share a dark rim to stay crisp. */
+                             exactly backwards. White is warm white with a dark
+                             rim; black is near-black with a pale rim. */
                           className={`chess-glyph select-none text-[7.6vw] transition-transform duration-200 sm:text-[clamp(1.8rem,3.7vw,3rem)] ${
                             piece.color === "w"
-                              ? "text-[#f7f4ee] [-webkit-text-stroke:1px_rgba(8,9,11,0.55)] [text-shadow:0_2px_5px_rgba(0,0,0,0.8)]"
-                              : "text-[#6d7686] [-webkit-text-stroke:1px_rgba(8,9,11,0.8)] [text-shadow:0_2px_4px_rgba(0,0,0,0.7)]"
+                              ? "text-[#f7f4ee] [-webkit-text-stroke:1px_rgba(0,0,0,0.6)] [text-shadow:0_2px_5px_rgba(0,0,0,0.8)]"
+                              : "text-[#0a0a0a] [-webkit-text-stroke:1px_rgba(242,239,232,0.75)] [text-shadow:0_2px_4px_rgba(0,0,0,0.7)]"
                           } ${isSelected ? "scale-110" : ""}`}
                         >
                           {GLYPH[piece.type]}
@@ -328,8 +327,8 @@ export default function ChessPuzzle() {
                           aria-hidden="true"
                           className={
                             piece
-                              ? "absolute inset-1 rounded-full border-2 border-signal/70"
-                              : "absolute h-[18%] w-[18%] rounded-full bg-signal/70"
+                              ? "absolute inset-1 rounded-full border-2 border-accent/70"
+                              : "absolute h-[18%] w-[18%] rounded-full bg-accent/70"
                           }
                         />
                       ) : null}
@@ -341,7 +340,7 @@ export default function ChessPuzzle() {
               </div>
 
               {solved ? (
-                <div className="pointer-events-none absolute -inset-2 rounded-md border border-signal/25" />
+                <div className="pointer-events-none absolute -inset-2 rounded-md border border-accent/25" />
               ) : null}
             </div>
 
@@ -356,9 +355,9 @@ export default function ChessPuzzle() {
               Puzzle {puzzleIndex + 1} of {puzzles.length} · {puzzle.pattern}
             </p>
 
-            <p className="mt-5 text-[length:var(--text-lede)] leading-[1.45] text-bone">
+            <p className="mt-5 text-[length:var(--text-lede)] leading-[1.45] text-ink">
               White to play.{" "}
-              <span className="editorial text-signal">One move ends it.</span>
+              <span className="editorial text-accent-ink">One move ends it.</span>
             </p>
 
             <p className="mt-4 max-w-prose text-sm leading-relaxed text-muted">
@@ -377,16 +376,16 @@ export default function ChessPuzzle() {
               className="mt-6 min-h-[4.5rem] border-l-2 pl-4 transition-colors duration-300"
               style={{
                 borderColor: solved
-                  ? "var(--color-signal)"
+                  ? "var(--color-accent)"
                   : status === "wrong"
-                    ? "#7a3b3b"
+                    ? "#ff6b5e"
                     : "var(--color-line)",
               }}
             >
               {message ? (
                 <p
                   className={`numeric text-sm leading-relaxed ${
-                    solved ? "text-signal" : status === "wrong" ? "text-[#d98b8b]" : "text-blueprint"
+                    solved ? "text-accent-ink" : status === "wrong" ? "text-[#ff6b5e]" : "text-blueprint"
                   }`}
                 >
                   {message}
@@ -414,7 +413,7 @@ export default function ChessPuzzle() {
                 type="button"
                 onClick={() => setShowHint(true)}
                 disabled={showHint || solved || status === "revealed"}
-                className="inline-flex h-11 items-center rounded-full border border-line px-5 text-[0.9rem] font-medium tracking-[-0.01em] text-bone transition-colors hover:border-blueprint hover:text-blueprint disabled:cursor-not-allowed disabled:border-line/50 disabled:text-dim"
+                className="inline-flex h-11 items-center rounded-full border border-line px-5 text-[0.9rem] font-medium tracking-[-0.01em] text-ink transition-colors hover:border-blueprint hover:text-blueprint disabled:cursor-not-allowed disabled:border-line/50 disabled:text-dim"
               >
                 Hint
               </button>
@@ -423,7 +422,7 @@ export default function ChessPuzzle() {
                 type="button"
                 onClick={revealSolution}
                 disabled={solved || status === "revealed"}
-                className="inline-flex h-11 items-center rounded-full border border-line px-5 text-[0.9rem] font-medium tracking-[-0.01em] text-bone transition-colors hover:border-bone disabled:cursor-not-allowed disabled:border-line/50 disabled:text-dim"
+                className="inline-flex h-11 items-center rounded-full border border-line px-5 text-[0.9rem] font-medium tracking-[-0.01em] text-ink transition-colors hover:border-ink disabled:cursor-not-allowed disabled:border-line/50 disabled:text-dim"
               >
                 Show solution
               </button>
@@ -435,7 +434,7 @@ export default function ChessPuzzle() {
                     ? setPuzzleIndex((i) => (i + 1) % puzzles.length)
                     : resetTo(puzzleIndex)
                 }
-                className="inline-flex h-11 items-center gap-2 rounded-full bg-bone px-5 text-[0.9rem] font-medium tracking-[-0.01em] text-void transition-colors hover:bg-signal"
+                className="inline-flex h-11 items-center gap-2 rounded-full bg-ink px-5 text-[0.9rem] font-medium tracking-[-0.01em] text-paper transition-colors hover:bg-accent"
               >
                 {solved || status === "revealed" ? "Next puzzle" : "Reset"}
                 <span aria-hidden="true">→</span>

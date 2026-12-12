@@ -1,20 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
+// Self-hosted through @fontsource: nothing is fetched at build time.
+import "@fontsource/anton/400.css";
+import "@fontsource/ibm-plex-sans/400.css";
+import "@fontsource/ibm-plex-sans/400-italic.css";
+import "@fontsource/ibm-plex-sans/500.css";
+import "@fontsource/ibm-plex-sans/600.css";
+import "@fontsource/ibm-plex-mono/400.css";
+import "@fontsource/ibm-plex-mono/500.css";
 
 import { identity, seo } from "@/content/site";
 import { getSiteUrl, isPreviewDeployment } from "@/lib/site-url";
 import "./globals.css";
 
 /*
- * Geist Sans carries everything; Geist Mono is reserved for figures, chess
- * notation, board coordinates and the clock — never for nav or section
- * labels, where tracked-out uppercase mono is the single biggest tell of a
- * templated developer portfolio.
- *
- * Both ship inside the `geist` package, so nothing is fetched at build time.
- * That matters: `next/font/google` downloads during the build and already
- * failed one here with `EAI_AGAIN fonts.gstatic.com`.
+ * Anton for display, IBM Plex Sans for reading, IBM Plex Mono for figures,
+ * labels and the clock. See the @theme block in globals.css.
  */
 
 /*
@@ -95,7 +95,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#08090b",
+  themeColor: "#0a0a0a",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
@@ -108,13 +108,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${GeistSans.variable} ${GeistMono.variable}`}
       suppressHydrationWarning
     >
-      <body className="bg-void text-bone antialiased">
+      <body className="bg-paper text-ink antialiased">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-sm focus:bg-signal focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-void"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-sm focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-paper"
         >
           Skip to content
         </a>

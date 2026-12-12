@@ -12,6 +12,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "preview"],
       "port": 3000
+    },
+    {
+      "name": "demos",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["demos/serve.mjs"],
+      "port": 4173
     }
   ]
 }

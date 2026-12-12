@@ -20,10 +20,10 @@ export default function SectionMarker({
       aria-hidden="true"
       className={`relative inline-flex h-4 w-6 shrink-0 items-center justify-start ${className}`}
     >
-      <span className="absolute left-0 text-signal transition-opacity duration-300 ease-out group-hover/section:opacity-0">
+      <span className="absolute left-0 text-accent-ink transition-opacity duration-300 ease-out group-hover/section:opacity-0">
         •
       </span>
-      <span className="numeric absolute left-0 text-[0.8em] leading-none text-signal opacity-0 transition-opacity duration-300 ease-out group-hover/section:opacity-100">
+      <span className="numeric absolute left-0 text-[0.8em] leading-none text-accent-ink opacity-0 transition-opacity duration-300 ease-out group-hover/section:opacity-100">
         {index}
       </span>
     </span>

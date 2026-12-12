@@ -37,10 +37,10 @@ function Row({
           <div key={copy} className="flex shrink-0 items-center gap-8 sm:gap-12">
             {items.map((item) => (
               <span key={`${copy}-${item}`} className="flex shrink-0 items-center gap-8 sm:gap-12">
-                <span className="whitespace-nowrap text-[clamp(1.5rem,3.6vw,2.75rem)] font-medium tracking-tight text-bone/90">
+                <span className="display whitespace-nowrap text-[clamp(2rem,4.6vw,3.75rem)] text-paper">
                   {item}
                 </span>
-                <span className="text-signal/70">✦</span>
+                <span className="text-paper">✦</span>
               </span>
             ))}
           </div>
@@ -158,11 +158,11 @@ export default function Ticker() {
     <section
       ref={rootRef}
       aria-label="Technologies I work with"
-      className="relative select-none border-y border-line bg-surface/40 py-6 sm:py-8"
+      className="relative select-none overflow-hidden border-y border-accent bg-accent py-6 sm:py-8"
     >
       {/* Feather the edges so items enter and leave rather than being clipped. */}
-      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-void to-transparent sm:w-32" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-void to-transparent sm:w-32" />
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-accent to-transparent sm:w-32" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-accent to-transparent sm:w-32" />
 
       <div className="flex flex-col gap-3 sm:gap-5">
         <Row items={stack.slice(0, half)} speed={52} fallbackSeconds={38} />

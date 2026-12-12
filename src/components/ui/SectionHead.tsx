@@ -30,7 +30,7 @@ export default function SectionHead({
     <div className={className} data-section-anchor>
       <Reveal className="flex items-center gap-3">
         <SectionMarker index={index} />
-        <span className="label whitespace-nowrap !text-bone">{label}</span>
+        <span className="label whitespace-nowrap !text-ink">{label}</span>
         <span className="measure-rule flex-1" />
         {/* Supplementary annotation only. Below `sm` there isn't room for it
             beside the label and the rule. */}
@@ -43,7 +43,7 @@ export default function SectionHead({
 
       <Reveal
         as="h2"
-        className="display mt-7 text-[length:var(--text-section)] text-bone"
+        className="display mt-7 text-[length:var(--text-section)] !leading-[0.92] text-ink"
       >
         {heading.split("\n").map((line, i) => (
           <span key={i} className="block">

@@ -11,7 +11,7 @@ import { contactSchema, type ContactResponse } from "@/lib/contact-schema";
 type State = "idle" | "submitting" | "success" | "error";
 
 const FIELD_CLASS =
-  "w-full border-b border-line bg-transparent pb-3 pt-2 text-bone placeholder:text-dim focus:border-signal focus:outline-none focus-visible:outline-none transition-colors";
+  "w-full border-b border-line bg-transparent pb-3 pt-2 text-ink placeholder:text-dim focus:border-accent focus:outline-none focus-visible:outline-none transition-colors";
 
 export default function Contact() {
   const formRef = useRef<HTMLFormElement>(null);
@@ -94,24 +94,15 @@ export default function Contact() {
 
         <div className="mt-12 grid gap-12 sm:mt-16 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-5">
-            <p className="text-[length:var(--text-lede)] leading-[1.45] text-bone">
+            <p className="text-[length:var(--text-lede)] leading-[1.45] text-ink">
               {contact.body}
             </p>
 
             <div className="mt-10 space-y-5">
               <div>
-                <p className="label">Direct</p>
-                <a
-                  href={`mailto:${identity.email}`}
-                  className="mt-1 inline-flex min-h-11 items-center text-sm text-signal underline decoration-signal/30 underline-offset-4 transition-colors hover:decoration-signal"
-                >
-                  {identity.email}
-                </a>
-              </div>
-              <div>
                 <p className="label">Status</p>
-                <p className="mt-2 flex items-center gap-2 text-sm text-bone">
-                  <span className="inline-block h-1.5 w-1.5 rounded-full bg-signal" />
+                <p className="mt-2 flex items-center gap-2 text-sm text-ink">
+                  <span className="inline-block h-1.5 w-1.5 rounded-full bg-accent" />
                   {identity.availability.detail}
                 </p>
               </div>
@@ -131,12 +122,12 @@ export default function Contact() {
                     type="text"
                     autoComplete="name"
                     placeholder="Ada Lovelace"
-                    className={`${FIELD_CLASS} mt-3 ${errors.name ? "border-[#7a3b3b]" : ""}`}
+                    className={`${FIELD_CLASS} mt-3 ${errors.name ? "border-[#ff6b5e]" : ""}`}
                     aria-invalid={Boolean(errors.name)}
                     aria-describedby={errors.name ? errorId("name") : undefined}
                   />
                   {errors.name ? (
-                    <p id={errorId("name")} className="mt-2 text-xs text-[#d98b8b]">
+                    <p id={errorId("name")} className="mt-2 text-xs text-[#ff6b5e]">
                       {errors.name}
                     </p>
                   ) : null}
@@ -153,12 +144,12 @@ export default function Contact() {
                     autoComplete="email"
                     inputMode="email"
                     placeholder="ada@company.com"
-                    className={`${FIELD_CLASS} mt-3 ${errors.email ? "border-[#7a3b3b]" : ""}`}
+                    className={`${FIELD_CLASS} mt-3 ${errors.email ? "border-[#ff6b5e]" : ""}`}
                     aria-invalid={Boolean(errors.email)}
                     aria-describedby={errors.email ? errorId("email") : undefined}
                   />
                   {errors.email ? (
-                    <p id={errorId("email")} className="mt-2 text-xs text-[#d98b8b]">
+                    <p id={errorId("email")} className="mt-2 text-xs text-[#ff6b5e]">
                       {errors.email}
                     </p>
                   ) : null}
@@ -174,12 +165,12 @@ export default function Contact() {
                   name="message"
                   rows={5}
                   placeholder="What are you building, and where would I fit?"
-                  className={`${FIELD_CLASS} mt-3 resize-y ${errors.message ? "border-[#7a3b3b]" : ""}`}
+                  className={`${FIELD_CLASS} mt-3 resize-y ${errors.message ? "border-[#ff6b5e]" : ""}`}
                   aria-invalid={Boolean(errors.message)}
                   aria-describedby={errors.message ? errorId("message") : undefined}
                 />
                 {errors.message ? (
-                  <p id={errorId("message")} className="mt-2 text-xs text-[#d98b8b]">
+                  <p id={errorId("message")} className="mt-2 text-xs text-[#ff6b5e]">
                     {errors.message}
                   </p>
                 ) : null}
@@ -204,7 +195,7 @@ export default function Contact() {
                   <button
                     type="submit"
                     disabled={state === "submitting"}
-                    className="group inline-flex h-13 items-center gap-3 rounded-full bg-bone px-7 text-[0.9rem] font-medium tracking-[-0.01em] text-void transition-colors hover:bg-signal disabled:cursor-wait disabled:opacity-60"
+                    className="group inline-flex h-13 items-center gap-3 rounded-full bg-ink px-7 text-[0.9rem] font-medium tracking-[-0.01em] text-paper transition-colors hover:bg-accent disabled:cursor-wait disabled:opacity-60"
                   >
                     {state === "submitting" ? "Sending" : "Send message"}
                     <span
@@ -225,9 +216,9 @@ export default function Contact() {
                   aria-live="polite"
                   className={`text-[0.85rem] leading-relaxed ${
                     state === "success"
-                      ? "text-signal"
+                      ? "text-accent-ink"
                       : state === "error"
-                        ? "text-[#d98b8b]"
+                        ? "text-[#ff6b5e]"
                         : "text-dim"
                   }`}
                 >

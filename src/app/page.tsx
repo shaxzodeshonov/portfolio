@@ -1,11 +1,10 @@
-import Cursor from "@/components/layout/Cursor";
 import Footer from "@/components/layout/Footer";
 import Nav from "@/components/layout/Nav";
 import ScrollRail from "@/components/layout/ScrollRail";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import ChessPuzzle from "@/components/sections/ChessPuzzle";
 import Contact from "@/components/sections/Contact";
-import Intro from "@/components/sections/Intro";
+import Hero from "@/components/sections/Hero";
 import Manifesto from "@/components/sections/Manifesto";
 import OffHours from "@/components/sections/OffHours";
 import Signal from "@/components/sections/Signal";
@@ -162,12 +161,11 @@ export default function Home() {
       <StructuredData />
 
       <SmoothScroll />
-      <Cursor />
       <ScrollRail />
       <Nav />
 
       <main id="main">
-        <Intro />
+        <Hero />
         <Ticker />
         <Manifesto />
         <Work />

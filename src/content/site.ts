@@ -44,6 +44,12 @@ export const identity = {
     "Шохзод Эшонов",
   ],
   role: "Full-stack engineer",
+  /**
+   * The hero piece, drawn in dots: a transparent PNG of a chess king, its top
+   * (the finial, the flared cross) in orange. Built from design/king/,
+   * see build.mjs.
+   */
+  heroPiece: "/king.png" as string | null,
   location: "Tashkent, Uzbekistan",
   /**
    * One sentence. Must contain exactly one em dash — the hero splits on it to
@@ -204,12 +210,32 @@ export type Project = {
    * one. Re-check these if you redeploy anything.
    */
   links: { label: string; href: string }[];
-  accent: "signal" | "blueprint";
+  /**
+   * What the card shows. A screenshot lives in /public/work; projects with
+   * nothing deployed to screenshot get a drawn stand-in instead.
+   */
+  preview: { image: string; alt: string } | { drawn: "removebg" | "marketnexus" };
 };
 
 export const projects: Project[] = [
   {
     index: "1",
+    name: "shohmot",
+    year: "2026",
+    role: "Solo — design, frontend, backend",
+    summary: "Play on Chess.com or Lichess. Improve here.",
+    detail:
+      "Shohmot follows your Chess.com and Lichess accounts, counts today's games by time control, and checks every game as it ends with Stockfish running in your browser. Each blunder becomes a position you train, spaced so it sticks; a scan over your whole history finds the sound piece sacrifices and marks them brilliant. A coach named Fischer explains the mistakes in plain words.",
+    stack: ["Astro", "TypeScript", "Stockfish", "chess.js", "Claude API", "Vercel"],
+    metrics: [],
+    links: [
+      { label: "Live site", href: "https://shohmot.app" },
+      { label: "Source", href: "https://github.com/shaxzodeshonov/shohmot" },
+    ],
+    preview: { image: "/work/shohmot.png", alt: "Shohmot's home page: \"Play there. Improve here.\" beside a card counting 14 games played today and 5 lost." },
+  },
+  {
+    index: "2",
     name: "thngstbuy",
     year: "2026",
     role: "Solo — frontend, API, database",
@@ -226,10 +252,10 @@ export const projects: Project[] = [
       { label: "Live site", href: "https://thngstbuy.vercel.app" },
       { label: "Source", href: "https://github.com/shaxzodeshonov/thngstbuy" },
     ],
-    accent: "signal",
+    preview: { image: "/work/thngstbuy.png", alt: "A fresh thngstbuy list: an empty list on the left and the item panel on the right." },
   },
   {
-    index: "2",
+    index: "3",
     name: "removebg",
     year: "2026",
     role: "Solo — model serving, API, frontend",
@@ -245,10 +271,10 @@ export const projects: Project[] = [
     // No hosted demo by design — the whole point is that it runs on your
     // own machine.
     links: [{ label: "Source", href: "https://github.com/shaxzodeshonov/removebg" }],
-    accent: "blueprint",
+    preview: { drawn: "removebg" },
   },
   {
-    index: "3",
+    index: "4",
     name: "MarketNexus",
     year: "2025",
     role: "Team lead — architecture and review",
@@ -260,10 +286,10 @@ export const projects: Project[] = [
     metrics: [],
     // Desktop application, so there is nothing to deploy.
     links: [{ label: "Source", href: "https://github.com/shaxzodeshonov/marketnexus" }],
-    accent: "signal",
+    preview: { drawn: "marketnexus" },
   },
   {
-    index: "4",
+    index: "5",
     name: "OOP Mastery",
     year: "2025",
     role: "Solo — design and build",
@@ -277,7 +303,7 @@ export const projects: Project[] = [
       { label: "Live site", href: "https://collegeoop.vercel.app" },
       { label: "Source", href: "https://github.com/shaxzodeshonov/collegeOOP" },
     ],
-    accent: "blueprint",
+    preview: { image: "/work/oop.png", alt: "OOP Mastery's course page: a sidebar of lessons and cards for the first four modules." },
   },
 ];
 

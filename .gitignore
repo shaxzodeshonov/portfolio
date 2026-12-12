@@ -44,3 +44,12 @@ next-env.d.ts
 
 # Claude Code machine-local permissions (launch.json is intentionally shared)
 .claude/settings.local.json
+
+# Portrait sources (not used on the site): your photos and the build page that embeds them.
+design/portrait/source.webp
+design/portrait/source.jpg
+design/portrait/halftone-ref.png
+design/portrait/*.html
+
+# Chess king build page (embeds the source image)
+design/king/*.html

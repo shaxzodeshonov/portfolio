@@ -42,7 +42,7 @@ export default function ScrollRail() {
         {String(percent).padStart(3, "0")}
       </span>
       <div className="relative h-40 w-px bg-line">
-        <div ref={fillRef} className="h-full w-px origin-top scale-y-0 bg-signal" />
+        <div ref={fillRef} className="h-full w-px origin-top scale-y-0 bg-accent" />
         {[0, 25, 50, 75, 100].map((tick) => (
           <span
             key={tick}

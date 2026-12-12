@@ -6,10 +6,10 @@ import { getContributions, type ContributionData } from "@/lib/github";
 
 const LEVEL_STYLE = [
   "bg-line/60",
-  "bg-signal/25",
-  "bg-signal/45",
-  "bg-signal/70",
-  "bg-signal",
+  "bg-accent/25",
+  "bg-accent/45",
+  "bg-accent/70",
+  "bg-accent",
 ] as const;
 
 function ContributionGrid({ data }: { data: ContributionData }) {
@@ -21,11 +21,11 @@ function ContributionGrid({ data }: { data: ContributionData }) {
         <p className="label">
           Commit activity · 12 months
           {source === "placeholder" ? (
-            <span className="ml-2 text-[#d98b8b]">· sample data</span>
+            <span className="ml-2 text-[#ff6b5e]">· sample data</span>
           ) : null}
         </p>
         <p className="label">
-          <span className="text-bone">{total.toLocaleString("en-US")}</span> total
+          <span className="text-ink">{total.toLocaleString("en-US")}</span> total
         </p>
       </div>
 
@@ -84,9 +84,14 @@ export default async function Signal() {
           className="max-w-4xl"
         />
 
-        <Reveal className="mt-12 sm:mt-16">
-          <ContributionGrid data={contributions} />
-        </Reveal>
+        {/* The heatmap only appears with real data. Seeded sample cells on a
+            live portfolio read as a mock-up, so without GITHUB_TOKEN the
+            section shows the figures alone. */}
+        {contributions.source !== "placeholder" ? (
+          <Reveal className="mt-12 sm:mt-16">
+            <ContributionGrid data={contributions} />
+          </Reveal>
+        ) : null}
 
         <Reveal
           as="dl"
@@ -94,8 +99,8 @@ export default async function Signal() {
           stagger={0.09}
         >
           {signal.stats.map((stat) => (
-            <div key={stat.label} className="bg-void px-4 py-8 sm:px-6 sm:py-10">
-              <dd className="numeric text-[clamp(2rem,5vw,3.5rem)] leading-none tracking-tight text-bone">
+            <div key={stat.label} className="bg-paper px-4 py-8 sm:px-6 sm:py-10">
+              <dd className="numeric text-[clamp(2rem,5vw,3.5rem)] leading-none tracking-tight text-ink">
                 <Counter
                   value={
                     "derived" in stat && stat.derived === "projects"
@@ -109,14 +114,6 @@ export default async function Signal() {
             </div>
           ))}
         </Reveal>
-
-        {/* Only warn when the grid is not real. Once GITHUB_TOKEN is set the
-            caveat disappears on its own. */}
-        {contributions.source === "placeholder" ? (
-          <p className="mt-6 text-[0.8rem] leading-relaxed text-dim">
-            {signal.note}
-          </p>
-        ) : null}
       </div>
     </section>
   );

@@ -1,0 +1,1004 @@
+{
+  "format": "dsai",
+  "version": "1.0",
+  "name": "portfolio",
+  "pages": [
+    {
+      "id": "itmupx",
+      "name": "Page 1",
+      "children": [
+        {
+          "type": "frame",
+          "id": "XK29mn",
+          "name": "A · Lens over the work",
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 900,
+          "clip": true,
+          "fill": "#07080A",
+          "meta": {
+            "direction": {
+              "set": "XK29mn",
+              "idea": "Lens over the work",
+              "index": 0
+            }
+          },
+          "children": [
+            {
+              "type": "frame",
+              "id": "OudObm",
+              "name": "Work mosaic",
+              "x": 700,
+              "y": 80,
+              "width": 700,
+              "height": 760,
+              "blur": 6,
+              "opacity": 0.55,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "mUB5uP",
+                  "name": "thngstbuy",
+                  "x": 0,
+                  "y": 0,
+                  "width": 330,
+                  "height": 250,
+                  "clip": true,
+                  "fill": {
+                    "type": "linear",
+                    "stops": [["#1F6F4A", 0], ["#0B2A1C", 1]],
+                    "angle": 140
+                  },
+                  "stroke": {
+                    "paint": "#FFFFFF14",
+                    "width": 1
+                  },
+                  "radius": 18,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "0HKfoH",
+                      "name": "Tile title",
+                      "x": 20,
+                      "y": 192,
+                      "text": "thngstbuy",
+                      "fontFamily": "Bricolage Grotesque",
+                      "fontSize": 22,
+                      "fontWeight": 700,
+                      "fill": "#FFFFFFE6"
+                    },
+                    {
+                      "type": "text",
+                      "id": "jCZNjZ",
+                      "name": "Tile meta",
+                      "x": 20,
+                      "y": 220,
+                      "text": "React · Express · SQLite",
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": 12,
+                      "fill": "#FFFFFF99"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "3p8i33",
+                  "name": "removebg",
+                  "x": 350,
+                  "y": 40,
+                  "width": 340,
+                  "height": 300,
+                  "clip": true,
+                  "fill": {
+                    "type": "linear",
+                    "stops": [["#3D4BFF", 0], ["#14183F", 1]],
+                    "angle": 140
+                  },
+                  "stroke": {
+                    "paint": "#FFFFFF14",
+                    "width": 1
+                  },
+                  "radius": 18,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "4u1Dxu",
+                      "name": "Tile title",
+                      "x": 20,
+                      "y": 242,
+                      "text": "removebg",
+                      "fontFamily": "Bricolage Grotesque",
+                      "fontSize": 22,
+                      "fontWeight": 700,
+                      "fill": "#FFFFFFE6"
+                    },
+                    {
+                      "type": "text",
+                      "id": "r6eWIN",
+                      "name": "Tile meta",
+                      "x": 20,
+                      "y": 270,
+                      "text": "FastAPI · ONNX · Docker",
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": 12,
+                      "fill": "#FFFFFF99"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "JGeAHN",
+                  "name": "MarketNexus",
+                  "x": 0,
+                  "y": 270,
+                  "width": 330,
+                  "height": 330,
+                  "clip": true,
+                  "fill": {
+                    "type": "linear",
+                    "stops": [["#B4532A", 0], ["#2A120A", 1]],
+                    "angle": 140
+                  },
+                  "stroke": {
+                    "paint": "#FFFFFF14",
+                    "width": 1
+                  },
+                  "radius": 18,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "BxAGC3",
+                      "name": "Tile title",
+                      "x": 20,
+                      "y": 272,
+                      "text": "MarketNexus",
+                      "fontFamily": "Bricolage Grotesque",
+                      "fontSize": 22,
+                      "fontWeight": 700,
+                      "fill": "#FFFFFFE6"
+                    },
+                    {
+                      "type": "text",
+                      "id": "pQTktF",
+                      "name": "Tile meta",
+                      "x": 20,
+                      "y": 300,
+                      "text": "C++17 · Qt 6",
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": 12,
+                      "fill": "#FFFFFF99"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "0Ole4U",
+                  "name": "OOP Mastery",
+                  "x": 350,
+                  "y": 360,
+                  "width": 340,
+                  "height": 260,
+                  "clip": true,
+                  "fill": {
+                    "type": "linear",
+                    "stops": [["#8E3FD1", 0], ["#1E0E2E", 1]],
+                    "angle": 140
+                  },
+                  "stroke": {
+                    "paint": "#FFFFFF14",
+                    "width": 1
+                  },
+                  "radius": 18,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "l9Qg2G",
+                      "name": "Tile title",
+                      "x": 20,
+                      "y": 202,
+                      "text": "OOP Mastery",
+                      "fontFamily": "Bricolage Grotesque",
+                      "fontSize": 22,
+                      "fontWeight": 700,
+                      "fill": "#FFFFFFE6"
+                    },
+                    {
+                      "type": "text",
+                      "id": "HXGlkU",
+                      "name": "Tile meta",
+                      "x": 20,
+                      "y": 230,
+                      "text": "Next.js · TypeScript",
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": 12,
+                      "fill": "#FFFFFF99"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "zXC4pP",
+                  "name": "shohmot",
+                  "x": 0,
+                  "y": 620,
+                  "width": 330,
+                  "height": 200,
+                  "clip": true,
+                  "fill": {
+                    "type": "linear",
+                    "stops": [["#C9A227", 0], ["#2B2208", 1]],
+                    "angle": 140
+                  },
+                  "stroke": {
+                    "paint": "#FFFFFF14",
+                    "width": 1
+                  },
+                  "radius": 18,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "ORZgQY",
+                      "name": "Tile title",
+                      "x": 20,
+                      "y": 142,
+                      "text": "shohmot",
+                      "fontFamily": "Bricolage Grotesque",
+                      "fontSize": 22,
+                      "fontWeight": 700,
+                      "fill": "#FFFFFFE6"
+                    },
+                    {
+                      "type": "text",
+                      "id": "8165fk",
+                      "name": "Tile meta",
+                      "x": 20,
+                      "y": 170,
+                      "text": "chess dashboard",
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": 12,
+                      "fill": "#FFFFFF99"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "ZIc6xz",
+              "name": "Liquid lens",
+              "x": 880,
+              "y": 250,
+              "width": 340,
+              "height": 340,
+              "clip": true,
+              "fill": [
+                {
+                  "type": "radial",
+                  "stops": [["#FFFFFF2E", 0], ["#FFFFFF05", 0.6], ["#FFFFFF14", 1]],
+                  "center": [0.35, 0.3],
+                  "radius": [0.8, 0.8]
+                }
+              ],
+              "stroke": {
+                "paint": {
+                  "type": "linear",
+                  "stops": [["#FFFFFFB3", 0], ["#FFFFFF10", 0.5], ["#FFFFFF66", 1]],
+                  "angle": 135
+                },
+                "width": 1.5
+              },
+              "radius": 170,
+              "shadow": [
+                {
+                  "y": 30,
+                  "blur": 80,
+                  "color": "#00000099"
+                },
+                {
+                  "x": -6,
+                  "y": -8,
+                  "blur": 18,
+                  "color": "#FFFFFF26",
+                  "inset": true
+                },
+                {
+                  "x": 8,
+                  "y": 10,
+                  "blur": 24,
+                  "color": "#5B7CFF33",
+                  "inset": true
+                }
+              ],
+              "backdropBlur": 2,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "FRMRhk",
+                  "name": "Lens label",
+                  "x": 90,
+                  "y": 150,
+                  "text": "removebg",
+                  "fontFamily": "Bricolage Grotesque",
+                  "fontSize": 30,
+                  "fontWeight": 700,
+                  "fill": "#FFFFFF"
+                },
+                {
+                  "type": "text",
+                  "id": "KBmuBC",
+                  "name": "Lens cta",
+                  "x": 112,
+                  "y": 192,
+                  "text": "view project →",
+                  "fontFamily": "JetBrains Mono",
+                  "fontSize": 13,
+                  "fill": "#FFFFFFB3"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "4TiyeU",
+              "name": "Nav pill",
+              "x": 80,
+              "y": 40,
+              "width": 1280,
+              "height": 56,
+              "layout": "row",
+              "padding": [0, 24],
+              "justify": "between",
+              "align": "center",
+              "fill": "#FFFFFF0A",
+              "stroke": {
+                "paint": "#FFFFFF1F",
+                "width": 1
+              },
+              "radius": 28,
+              "backdropBlur": 20,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "BmRnPB",
+                  "name": "Wordmark",
+                  "text": "shxzd",
+                  "fontFamily": "Bricolage Grotesque",
+                  "fontSize": 20,
+                  "fontWeight": 800,
+                  "fill": "#F2F1EC"
+                },
+                {
+                  "type": "text",
+                  "id": "aBJNj2",
+                  "name": "Links",
+                  "text": "Work    About    Play    Contact",
+                  "fontFamily": "JetBrains Mono",
+                  "fontSize": 13,
+                  "fill": "#F2F1ECB3"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "R3C0wj",
+              "name": "Eyebrow",
+              "x": 80,
+              "y": 250,
+              "text": "Full-stack engineer · Tashkent",
+              "fontFamily": "JetBrains Mono",
+              "fontSize": 14,
+              "fill": "#7CF2B0"
+            },
+            {
+              "type": "text",
+              "id": "dS8LpD",
+              "name": "Headline",
+              "x": 76,
+              "y": 290,
+              "width": 660,
+              "text": "I build things\nthat ship —\nand stay up.",
+              "fontFamily": "Bricolage Grotesque",
+              "fontSize": 104,
+              "fontWeight": 800,
+              "lineHeight": 0.92,
+              "letterSpacing": -4,
+              "fill": "#F2F1EC"
+            },
+            {
+              "type": "text",
+              "id": "hiCEZP",
+              "name": "Lead",
+              "x": 80,
+              "y": 620,
+              "width": 480,
+              "text": "React and TypeScript on the surface, Node and Postgres underneath. Move the lens to look inside the work.",
+              "fontFamily": "Inter Tight",
+              "fontSize": 19,
+              "lineHeight": 1.45,
+              "fill": "#F2F1ECB3"
+            },
+            {
+              "type": "frame",
+              "id": "RNEG9E",
+              "name": "CTA",
+              "x": 80,
+              "y": 730,
+              "layout": "row",
+              "padding": [16, 26],
+              "fill": "#7CF2B0",
+              "radius": 999,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "P2EUno",
+                  "name": "Label",
+                  "text": "See the work",
+                  "fontFamily": "Inter Tight",
+                  "fontSize": 16,
+                  "fontWeight": 600,
+                  "fill": "#07080A"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "4MDgMV",
+          "name": "B · Aurora glass",
+          "x": 1560,
+          "y": 0,
+          "width": 1440,
+          "height": 900,
+          "clip": true,
+          "fill": {
+            "type": "linear",
+            "stops": [["#F6F1E8", 0], ["#EEF0FA", 0.6], ["#F6EEF4", 1]],
+            "angle": 120
+          },
+          "meta": {
+            "direction": {
+              "set": "XK29mn",
+              "idea": "Aurora glass",
+              "index": 1
+            }
+          },
+          "children": [
+            {
+              "type": "ellipse",
+              "id": "K9juUI",
+              "name": "Aurora blob 1",
+              "x": 820,
+              "y": -120,
+              "width": 620,
+              "height": 620,
+              "fill": "#9BE7C4",
+              "blur": 120,
+              "opacity": 0.8
+            },
+            {
+              "type": "ellipse",
+              "id": "GgNidn",
+              "name": "Aurora blob 2",
+              "x": 1060,
+              "y": 380,
+              "width": 520,
+              "height": 520,
+              "fill": "#B9A4FF",
+              "blur": 120,
+              "opacity": 0.7
+            },
+            {
+              "type": "ellipse",
+              "id": "sAEnV6",
+              "name": "Aurora blob 3",
+              "x": 640,
+              "y": 520,
+              "width": 420,
+              "height": 420,
+              "fill": "#FFC49B",
+              "blur": 120,
+              "opacity": 0.6
+            },
+            {
+              "type": "frame",
+              "id": "t1D3ZW",
+              "name": "Nav pill",
+              "x": 470,
+              "y": 32,
+              "width": 500,
+              "height": 52,
+              "layout": "row",
+              "justify": "around",
+              "align": "center",
+              "fill": "#FFFFFF66",
+              "stroke": {
+                "paint": "#FFFFFFE6",
+                "width": 1
+              },
+              "radius": 26,
+              "backdropBlur": 24,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "9HPQLz",
+                  "name": "Work",
+                  "text": "Work",
+                  "fontFamily": "Inter Tight",
+                  "fontSize": 15,
+                  "fontWeight": 500,
+                  "fill": "#1A1626"
+                },
+                {
+                  "type": "text",
+                  "id": "FxNaXx",
+                  "name": "About",
+                  "text": "About",
+                  "fontFamily": "Inter Tight",
+                  "fontSize": 15,
+                  "fontWeight": 500,
+                  "fill": "#1A1626"
+                },
+                {
+                  "type": "text",
+                  "id": "u6oOLa",
+                  "name": "Chess",
+                  "text": "Chess",
+                  "fontFamily": "Inter Tight",
+                  "fontSize": 15,
+                  "fontWeight": 500,
+                  "fill": "#1A1626"
+                },
+                {
+                  "type": "text",
+                  "id": "G6tz5H",
+                  "name": "Contact",
+                  "text": "Contact",
+                  "fontFamily": "Inter Tight",
+                  "fontSize": 15,
+                  "fontWeight": 500,
+                  "fill": "#1A1626"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "Bpy7QA",
+              "name": "Eyebrow",
+              "x": 96,
+              "y": 210,
+              "text": "Shaxzod Eshonov",
+              "fontFamily": "Inter Tight",
+              "fontSize": 16,
+              "fontWeight": 600,
+              "fill": "#1A1626"
+            },
+            {
+              "type": "text",
+              "id": "LWfOJR",
+              "name": "Headline",
+              "x": 92,
+              "y": 244,
+              "width": 640,
+              "text": [
+                {
+                  "text": "I build things that "
+                },
+                {
+                  "text": "ship",
+                  "italic": true
+                },
+                {
+                  "text": " — and stay up."
+                }
+              ],
+              "fontFamily": "Instrument Serif",
+              "fontSize": 108,
+              "lineHeight": 0.95,
+              "letterSpacing": -2,
+              "fill": "#1A1626"
+            },
+            {
+              "type": "text",
+              "id": "MNwV5a",
+              "name": "Lead",
+              "x": 96,
+              "y": 600,
+              "width": 470,
+              "text": "Full-stack engineer in Tashkent. React and TypeScript on the surface, Node and Postgres underneath.",
+              "fontFamily": "Inter Tight",
+              "fontSize": 19,
+              "lineHeight": 1.5,
+              "fill": "#1A1626B3"
+            },
+            {
+              "type": "frame",
+              "id": "xfEdwz",
+              "name": "CTA",
+              "x": 96,
+              "y": 712,
+              "layout": "row",
+              "padding": [16, 26],
+              "fill": "#1A1626",
+              "radius": 999,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "yLlCxH",
+                  "name": "Label",
+                  "text": "Selected work",
+                  "fontFamily": "Inter Tight",
+                  "fontSize": 16,
+                  "fontWeight": 600,
+                  "fill": "#F6F1E8"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "U3H00j",
+              "name": "Card thngstbuy",
+              "x": 800,
+              "y": 170,
+              "width": 300,
+              "height": 340,
+              "layout": "column",
+              "gap": 10,
+              "padding": 24,
+              "justify": "end",
+              "fill": "#FFFFFF59",
+              "stroke": {
+                "paint": "#FFFFFFCC",
+                "width": 1
+              },
+              "radius": 28,
+              "shadow": [
+                {
+                  "y": 20,
+                  "blur": 50,
+                  "color": "#3B2A6B1F"
+                }
+              ],
+              "backdropBlur": 28,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "slSNxP",
+                  "name": "Preview",
+                  "width": "fill",
+                  "height": 230,
+                  "fill": {
+                    "type": "linear",
+                    "stops": [["#2E8B57", 0], ["#A8E6C3", 1]],
+                    "angle": 160
+                  },
+                  "radius": 16
+                },
+                {
+                  "type": "text",
+                  "id": "T6CaE7",
+                  "name": "Title",
+                  "text": "thngstbuy",
+                  "fontFamily": "Inter Tight",
+                  "fontSize": 20,
+                  "fontWeight": 600,
+                  "fill": "#1A1626"
+                },
+                {
+                  "type": "text",
+                  "id": "6joRNB",
+                  "name": "Meta",
+                  "text": "Shared wish-list · React, Express",
+                  "fontFamily": "Inter Tight",
+                  "fontSize": 14,
+                  "fill": "#1A1626A6"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "80ilPM",
+              "name": "Card removebg",
+              "x": 1120,
+              "y": 230,
+              "width": 260,
+              "height": 300,
+              "layout": "column",
+              "gap": 10,
+              "padding": 24,
+              "justify": "end",
+              "fill": "#FFFFFF59",
+              "stroke": {
+                "paint": "#FFFFFFCC",
+                "width": 1
+              },
+              "radius": 28,
+              "shadow": [
+                {
+                  "y": 20,
+                  "blur": 50,
+                  "color": "#3B2A6B1F"
+                }
+              ],
+              "backdropBlur": 28,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "ZaDpG6",
+                  "name": "Preview",
+                  "width": "fill",
+                  "height": 190,
+                  "fill": {
+                    "type": "linear",
+                    "stops": [["#4B4EF0", 0], ["#C2C4FF", 1]],
+                    "angle": 160
+                  },
+                  "radius": 16
+                },
+                {
+                  "type": "text",
+                  "id": "4txW11",
+                  "name": "Title",
+                  "text": "removebg",
+                  "fontFamily": "Inter Tight",
+                  "fontSize": 20,
+                  "fontWeight": 600,
+                  "fill": "#1A1626"
+                },
+                {
+                  "type": "text",
+                  "id": "dJ3qe4",
+                  "name": "Meta",
+                  "text": "Local background removal",
+                  "fontFamily": "Inter Tight",
+                  "fontSize": 14,
+                  "fill": "#1A1626A6"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "1El4mz",
+              "name": "Card MarketNexus",
+              "x": 900,
+              "y": 540,
+              "width": 320,
+              "height": 280,
+              "layout": "column",
+              "gap": 10,
+              "padding": 24,
+              "justify": "end",
+              "fill": "#FFFFFF59",
+              "stroke": {
+                "paint": "#FFFFFFCC",
+                "width": 1
+              },
+              "radius": 28,
+              "shadow": [
+                {
+                  "y": 20,
+                  "blur": 50,
+                  "color": "#3B2A6B1F"
+                }
+              ],
+              "backdropBlur": 28,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "wr17fH",
+                  "name": "Preview",
+                  "width": "fill",
+                  "height": 170,
+                  "fill": {
+                    "type": "linear",
+                    "stops": [["#D2693A", 0], ["#FFD9C2", 1]],
+                    "angle": 160
+                  },
+                  "radius": 16
+                },
+                {
+                  "type": "text",
+                  "id": "XppdTb",
+                  "name": "Title",
+                  "text": "MarketNexus",
+                  "fontFamily": "Inter Tight",
+                  "fontSize": 20,
+                  "fontWeight": 600,
+                  "fill": "#1A1626"
+                },
+                {
+                  "type": "text",
+                  "id": "X9XfHt",
+                  "name": "Meta",
+                  "text": "C++ / Qt desktop market",
+                  "fontFamily": "Inter Tight",
+                  "fontSize": 14,
+                  "fill": "#1A1626A6"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "sDF82x",
+          "name": "C · Glass bar over ink",
+          "x": 3120,
+          "y": 0,
+          "width": 1440,
+          "height": 900,
+          "clip": true,
+          "fill": "#EDE9E1",
+          "meta": {
+            "direction": {
+              "set": "XK29mn",
+              "idea": "Glass bar over ink",
+              "index": 2
+            }
+          },
+          "children": [
+            {
+              "type": "text",
+              "id": "XcUDos",
+              "name": "Name line 1",
+              "x": 56,
+              "y": 150,
+              "text": "SHAXZOD",
+              "fontFamily": "Anton",
+              "fontSize": 300,
+              "lineHeight": 0.86,
+              "letterSpacing": -4,
+              "fill": "#111111"
+            },
+            {
+              "type": "text",
+              "id": "OP6gBE",
+              "name": "Name line 2",
+              "x": 56,
+              "y": 410,
+              "text": "ESHONOV",
+              "fontFamily": "Anton",
+              "fontSize": 300,
+              "lineHeight": 0.86,
+              "letterSpacing": -4,
+              "fill": "#111111"
+            },
+            {
+              "type": "frame",
+              "id": "bBB0YL",
+              "name": "Glass bar",
+              "x": 760,
+              "y": 110,
+              "width": 210,
+              "height": 600,
+              "fill": [
+                {
+                  "type": "linear",
+                  "stops": [["#FFFFFF40", 0], ["#FFFFFF08", 0.5], ["#FFFFFF4D", 1]],
+                  "angle": 90
+                }
+              ],
+              "stroke": {
+                "paint": {
+                  "type": "linear",
+                  "stops": [["#FFFFFFF2", 0], ["#FFFFFF33", 0.5], ["#FFFFFFB3", 1]],
+                  "angle": 180
+                },
+                "width": 1.5
+              },
+              "radius": 105,
+              "shadow": [
+                {
+                  "y": 40,
+                  "blur": 80,
+                  "color": "#0000002E"
+                },
+                {
+                  "x": 10,
+                  "blur": 20,
+                  "color": "#FF5A1F33",
+                  "inset": true
+                },
+                {
+                  "x": -10,
+                  "blur": 20,
+                  "color": "#2F6BFF33",
+                  "inset": true
+                }
+              ],
+              "backdropBlur": 3
+            },
+            {
+              "type": "frame",
+              "id": "nMr9v9",
+              "name": "Top bar",
+              "x": 56,
+              "y": 40,
+              "width": 1328,
+              "layout": "row",
+              "justify": "between",
+              "align": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "aU868v",
+                  "name": "Wordmark",
+                  "text": "shxzd.dev",
+                  "fontFamily": "IBM Plex Mono",
+                  "fontSize": 15,
+                  "fontWeight": 500,
+                  "fill": "#111111"
+                },
+                {
+                  "type": "text",
+                  "id": "8wTwwm",
+                  "name": "Links",
+                  "text": "Work / About / Chess / Contact",
+                  "fontFamily": "IBM Plex Mono",
+                  "fontSize": 14,
+                  "fill": "#111111"
+                },
+                {
+                  "type": "frame",
+                  "id": "M1F3QX",
+                  "name": "Status",
+                  "layout": "row",
+                  "gap": 8,
+                  "padding": [8, 14],
+                  "align": "center",
+                  "fill": "#FF5A1F",
+                  "radius": 999,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "OqyIpL",
+                      "name": "Label",
+                      "text": "Open to work",
+                      "fontFamily": "IBM Plex Mono",
+                      "fontSize": 13,
+                      "fontWeight": 600,
+                      "fill": "#111111"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "uUTCX9",
+              "name": "Footer row",
+              "x": 56,
+              "y": 730,
+              "width": 1328,
+              "layout": "row",
+              "justify": "between",
+              "align": "end",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "D28MDd",
+                  "name": "Lead",
+                  "width": 560,
+                  "text": "Full-stack engineer. I build the whole thing and keep it running — React and TypeScript on the surface, Node and Postgres underneath.",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 20,
+                  "lineHeight": 1.45,
+                  "fill": "#111111"
+                },
+                {
+                  "type": "text",
+                  "id": "5wzgrP",
+                  "name": "Index",
+                  "text": "01 thngstbuy   02 removebg   03 MarketNexus   04 OOP Mastery",
+                  "fontFamily": "IBM Plex Mono",
+                  "fontSize": 14,
+                  "fill": "#111111B3"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

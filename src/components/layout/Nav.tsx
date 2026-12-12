@@ -12,30 +12,9 @@ export const NAV_LINKS = [
   { href: "#contact", label: "Contact", index: "7" },
 ];
 
-/** Visitor's local time, updated once a second. Empty until mounted. */
-function useLocalClock() {
-  const [time, setTime] = useState("");
-  useEffect(() => {
-    const tick = () =>
-      setTime(
-        new Intl.DateTimeFormat("en-GB", {
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-          hour12: false,
-        }).format(new Date())
-      );
-    tick();
-    const id = window.setInterval(tick, 1000);
-    return () => window.clearInterval(id);
-  }, []);
-  return time;
-}
-
 export default function Nav() {
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
-  const clock = useLocalClock();
   const menuRef = useRef<HTMLDivElement>(null);
   const lastY = useRef(0);
 
@@ -83,29 +62,32 @@ export default function Nav() {
           hidden && !open ? "-translate-y-full" : "translate-y-0"
         }`}
       >
-        <div className="border-b border-line/80 bg-void/70 backdrop-blur-md">
-          <div className="shell flex h-14 items-center justify-between gap-6 sm:h-16">
-            <a
-              href="#top"
-              className="group -my-3 flex min-h-11 items-center gap-2.5 py-3 text-[0.95rem] font-semibold tracking-[-0.01em] text-bone"
-            >
-              <span
-                aria-hidden="true"
-                className={`inline-block h-1.5 w-1.5 rounded-full ${
-                  identity.availability.open ? "bg-signal" : "bg-muted"
-                }`}
-              />
-              <span className="tracking-[-0.02em]">{identity.name}</span>
-            </a>
-
-            <nav aria-label="Sections" className="hidden items-center gap-8 md:flex">
+        <div className="bg-paper/70 backdrop-blur-md">
+          <div className="shell flex h-12 items-center justify-end gap-6 sm:h-14 md:justify-center">
+            <nav aria-label="Sections" className="relative hidden items-center gap-8 px-8 py-2 md:flex">
+              {/* A pill outlined in a sparse line of small round dots. The bar is
+                  36px tall (links 20px + py-2), so the radius is half of the
+                  34px box inside the 1px inset. */}
+              <svg aria-hidden="true" className="pointer-events-none absolute inset-px h-[calc(100%-2px)] w-[calc(100%-2px)] overflow-visible">
+                <rect
+                  width="100%"
+                  height="100%"
+                  rx="17"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeDasharray="0 12"
+                  className="text-ink/40"
+                />
+              </svg>
               {NAV_LINKS.map((link) => (
                 // Same idea as the section markers: a bullet by default, the
                 // number only while you're pointing at it.
                 <a
                   key={link.href}
                   href={link.href}
-                  className="group/link relative -my-3 inline-flex min-h-11 items-center gap-2 py-3 text-[0.95rem] text-muted transition-colors hover:text-bone"
+                  className="group/link relative -my-3 inline-flex min-h-11 items-center gap-2 py-3 text-[0.95rem] text-muted transition-colors hover:text-ink"
                 >
                   <span
                     aria-hidden="true"
@@ -114,7 +96,7 @@ export default function Nav() {
                     <span className="absolute left-0 text-dim transition-opacity duration-300 group-hover/link:opacity-0">
                       •
                     </span>
-                    <span className="numeric absolute left-0 text-[0.7rem] leading-none text-signal opacity-0 transition-opacity duration-300 group-hover/link:opacity-100">
+                    <span className="numeric absolute left-0 text-[0.7rem] leading-none text-accent-ink opacity-0 transition-opacity duration-300 group-hover/link:opacity-100">
                       {link.index}
                     </span>
                   </span>
@@ -123,13 +105,7 @@ export default function Nav() {
               ))}
             </nav>
 
-            <div className="flex items-center gap-4">
-              {/* The clock keeps its monospace — figures that change every
-                  second need tabular widths or the text jitters. */}
-              <span className="hidden text-[0.9rem] text-muted lg:inline">
-                <span className="numeric">{clock || "--:--:--"}</span>
-                <span className="ml-2 text-dim">in Tashkent</span>
-              </span>
+            <div className="flex items-center md:hidden">
               <button
                 type="button"
                 onClick={() => setOpen((v) => !v)}
@@ -140,12 +116,12 @@ export default function Nav() {
                 <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
                 <span aria-hidden="true" className="relative block h-3 w-6">
                   <span
-                    className={`absolute left-0 block h-px w-6 bg-bone transition-transform duration-300 ${
+                    className={`absolute left-0 block h-px w-6 bg-ink transition-transform duration-300 ${
                       open ? "top-1.5 rotate-45" : "top-0"
                     }`}
                   />
                   <span
-                    className={`absolute left-0 block h-px w-6 bg-bone transition-transform duration-300 ${
+                    className={`absolute left-0 block h-px w-6 bg-ink transition-transform duration-300 ${
                       open ? "top-1.5 -rotate-45" : "top-3"
                     }`}
                   />
@@ -160,7 +136,7 @@ export default function Nav() {
         <div
           id="mobile-menu"
           ref={menuRef}
-          className="fixed inset-0 z-[110] flex flex-col justify-center bg-void px-6 pb-16 pt-24 md:hidden"
+          className="fixed inset-0 z-[110] flex flex-col justify-center bg-paper px-6 pb-16 pt-24 md:hidden"
         >
           <div className="blueprint-grid pointer-events-none absolute inset-0" />
           <nav aria-label="Sections" className="relative">
@@ -171,10 +147,10 @@ export default function Nav() {
                     data-menu-item
                     href={link.href}
                     onClick={() => setOpen(false)}
-                    className="display flex items-baseline gap-4 py-2 text-[12vw] text-bone"
+                    className="display flex items-baseline gap-4 py-2 text-[12vw] text-ink"
                   >
                     {/* No hover on touch, so the number is simply shown. */}
-                    <span className="numeric text-xs text-signal">{link.index}</span>
+                    <span className="numeric text-xs text-accent-ink">{link.index}</span>
                     {link.label}
                   </a>
                 </li>
@@ -185,7 +161,7 @@ export default function Nav() {
             <p className="label">{identity.availability.label}</p>
             <a
               href={`mailto:${identity.email}`}
-              className="mt-1 inline-flex min-h-11 items-center text-sm text-signal"
+              className="mt-1 inline-flex min-h-11 items-center text-sm text-accent-ink"
             >
               {identity.email}
             </a>
